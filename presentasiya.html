@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+
+<html lang="az">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechCore - Təqdimat - Yusif Həsənli</title>
+
+    <style>
+
+        :root {
+
+            --primary-color: #3b82f6; /* Parlaq Tech Blue */
+
+            /* YENİLƏNDİ: Daha şəffaf və müasir ağ fon */
+
+            --slide-bg: rgba(255, 255, 255, 0.85); 
+
+            --text-color: #1f2937;
+
+            --code-bg: #1e293b;
+
+            --code-text: #34d399;
+
+        }
+
+
+
+        body {
+
+            margin: 0;
+
+            padding: 0;
+
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+            /* IT yönümlü arxa fon şəkli */
+
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.6)), 
+
+                        url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1920&auto=format&fit=crop');
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-attachment: fixed;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            height: 100vh;
+
+            overflow: hidden;
+
+        }
+
+
+
+        /* Presentation Container - YENİLƏNDİ */
+
+        .presentation-container {
+
+            width: 90%;
+
+            max-width: 1000px;
+
+            aspect-ratio: 16/9;
+
+            /* Glassmorphism effekti (Buzlu şüşə) */
+
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 249, 255, 0.9) 100%);
+
+            backdrop-filter: blur(15px); /* Arxa fonu bulanıqlaşdırır */
+
+            -webkit-backdrop-filter: blur(15px);
+
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 
+
+                        inset 0 0 0 1px rgba(255, 255, 255, 0.5); /* İncə çərçivə parıltısı */
+
+            border-radius: 20px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+
+
+        /* YENİ: Logo Stili */
+
+        .tech-logo {
+
+            position: absolute;
+
+            top: 25px;
+
+            left: 30px;
+
+            width: 60px; /* Logonun ölçüsü */
+
+            height: 60px;
+
+            z-index: 100; /* Slaydların üzərində qalması üçün */
+
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+
+            object-fit: contain;
+
+        }
+
+
+
+        /* Individual Slide Style */
+
+        .slide {
+
+            flex: 1;
+
+            padding: 40px 60px; /* Logoya yer açmaq üçün padding */
+
+            display: none;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+
+        }
+
+
+
+        .slide.active {
+
+            display: flex;
+
+        }
+
+
+
+        /* Animations */
+
+        @keyframes fadeIn {
+
+            from { opacity: 0; transform: scale(0.98) translateY(10px); }
+
+            to { opacity: 1; transform: scale(1) translateY(0); }
+
+        }
+
+
+
+        /* Typography */
+
+        h1 {
+
+            color: #1e3a8a;
+
+            font-size: 2.8rem;
+
+            margin-bottom: 0.5rem;
+
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+
+        }
+
+        
+
+        h2 {
+
+            color: #374151;
+
+            border-bottom: 4px solid var(--primary-color);
+
+            padding-bottom: 10px;
+
+            display: inline-block;
+
+            margin-top: 0;
+
+            font-size: 1.8rem;
+
+            margin-left: 40px; /* Logo olduğu üçün başlığı azca sağa çəkdik */
+
+        }
+
+        
+
+        /* Title slide-da başlığı mərkəzləşdirmək üçün */
+
+        .title-slide h2 {
+
+            margin-left: 0;
+
+            border-bottom: none;
+
+        }
+
+
+
+        h3 {
+
+            color: #2563eb;
+
+            margin-bottom: 5px;
+
+            font-size: 1.4rem;
+
+        }
+
+
+
+        ul {
+
+            font-size: 1.25rem;
+
+            line-height: 1.6;
+
+            color: var(--text-color);
+
+        }
+
+
+
+        li {
+
+            margin-bottom: 12px;
+
+        }
+
+
+
+        p {
+
+            font-size: 1.15rem;
+
+            line-height: 1.5;
+
+            color: #4b5563;
+
+        }
+
+
+
+        /* Code Block Styling */
+
+        .code-block {
+
+            background-color: var(--code-bg);
+
+            color: var(--code-text);
+
+            padding: 15px 20px;
+
+            border-radius: 8px;
+
+            font-family: 'Consolas', 'Monaco', monospace;
+
+            font-size: 1rem;
+
+            margin: 15px 0;
+
+            border-left: 6px solid var(--primary-color);
+
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+        }
+
+
+
+        .highlight {
+
+            font-weight: bold;
+
+            color: #60a5fa;
+
+        }
+
+
+
+        /* Footer / Controls */
+
+        .footer {
+
+            height: 60px;
+
+            background-color: rgba(241, 245, 249, 0.9);
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 0 30px;
+
+            font-size: 0.95rem;
+
+            color: #64748b;
+
+            border-top: 1px solid rgba(226, 232, 240, 0.8);
+
+        }
+
+
+
+        .controls button {
+
+            background-color: var(--primary-color);
+
+            color: white;
+
+            border: none;
+
+            padding: 10px 20px;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-size: 1rem;
+
+            font-weight: 600;
+
+            transition: all 0.2s;
+
+            box-shadow: 0 2px 4px rgba(37, 99, 235, 0.3);
+
+        }
+
+
+
+        .controls button:hover {
+
+            background-color: #1d4ed8;
+
+            transform: translateY(-1px);
+
+        }
+
+
+
+        .controls button:disabled {
+
+            background-color: #cbd5e1;
+
+            cursor: not-allowed;
+
+            transform: none;
+
+            box-shadow: none;
+
+        }
+
+
+
+        /* Specific Slide Layouts */
+
+        .title-slide {
+
+            text-align: center;
+
+            align-items: center;
+
+            /* Title slide üçün xüsusi şəffaf fon */
+
+            background: radial-gradient(circle at center, rgba(255,255,255,0.8) 0%, rgba(239, 246, 255, 0.6) 100%);
+
+        }
+
+        
+
+        .title-slide h1 {
+
+            font-size: 4rem;
+
+            margin-bottom: 20px;
+
+            background: -webkit-linear-gradient(#2563eb, #1e40af);
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+        }
+
+
+
+        .two-column {
+
+            display: flex;
+
+            flex-direction: row;
+
+            gap: 40px;
+
+        }
+
+        
+
+        .column {
+
+            flex: 1;
+
+        }
+
+
+
+        strong {
+
+            color: #2563eb;
+
+        }
+
+
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <div class="presentation-container">
+
+        
+
+        <img src="data:image/png;base64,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" class="tech-logo" alt="Logo">
+
+
+
+        <div class="slide active title-slide">
+
+            <h1>TechCore</h1>
+
+            <h2>İnventar İdarəetmə Sistemi</h2>
+
+            <div style="margin-top: 50px; font-size: 1.3rem; color: #475569;">
+
+                <p><strong>Fənn:</strong> Verilənlər Strukturları və Alqoritmlər</p>
+
+                <p style="font-size: 1.5rem; color: #1e293b; margin: 20px 0;"><strong>Tələbə:</strong> Yusif Həsənli</p>
+
+                <p><strong>Tarix:</strong> Dekabr, 2025</p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="slide">
+
+            <h2>Layihənin Məqsədi və Təsviri</h2>
+
+            <ul>
+
+                <li><strong>Problem:</strong> Müəssisələrdə IT avadanlıqlarının (PC, printer) izlənməsi, kimdə olduğu və statusunun (işlək/xarab) bilinməməsi.</li>
+
+                <li><strong>Həll:</strong> TechCore – real vaxt rejimində işləyən, QR kod dəstəkli veb platforma.</li>
+
+            </ul>
+
+            <div class="code-block" style="background: #f0f9ff; color: #333; border-left-color: #2563eb;">
+
+                <strong>Əsas Funksionallıq:</strong><br>
+
+                1. Avadanlıqların qeydiyyatı və təhkim edilməsi.<br>
+
+                2. QR kod vasitəsilə sürətli axtarış.<br>
+
+                3. Statistik analiz və hesabatlılıq.
+
+            </div>
+
+        </div>
+
+
+
+        <div class="slide">
+
+            <h2>Texnoloji Stack</h2>
+
+            <div class="two-column">
+
+                <div class="column">
+
+                    <h3>Frontend</h3>
+
+                    <ul>
+
+                        <li><strong>HTML5 & CSS3:</strong> Responsive dizayn, Flexbox/Grid.</li>
+
+                        <li><strong>JavaScript (ES6+):</strong> DOM manipulyasiyası, Async/Await.</li>
+
+                        <li><strong>QRCode.js:</strong> QR generasiya.</li>
+
+                    </ul>
+
+                </div>
+
+                <div class="column">
+
+                    <h3>Backend (Firebase)</h3>
+
+                    <ul>
+
+                        <li><strong>Firestore:</strong> NoSQL verilənlər bazası.</li>
+
+                        <li><strong>Firebase Auth:</strong> Təhlükəsiz giriş.</li>
+
+                        <li><strong>Firebase Storage:</strong> Şəkillərin saxlanması.</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="slide">
+
+            <h2>Həftəlik Hesabat: I Mərhələ</h2>
+
+            <h3>Planlama və Dizayn (Həftə 1-3)</h3>
+
+            <ul>
+
+                <li><strong>1-ci Həftə:</strong> Tələblərin analizi. Data Modelin (User, Equipment) təyini.</li>
+
+                <li><strong>2-ci Həftə:</strong> UI/UX Dizayn. Login və Dashboard skeletinin qurulması.</li>
+
+                <li><strong>3-cü Həftə:</strong> CSS ilə "Responsive" vizuallaşdırma (Mobil və Desktop).</li>
+
+            </ul>
+
+        </div>
+
+
+
+        <div class="slide">
+
+            <h2>Həftəlik Hesabat: II Mərhələ</h2>
+
+            <h3>Backend və Auth (Həftə 4-6)</h3>
+
+            <ul>
+
+                <li><strong>4-cü Həftə:</strong> Firebase konfiqurasiyası. <code>users</code> və <code>equipment</code> kolleksiyaları.</li>
+
+                <li><strong>5-ci Həftə:</strong> Autentifikasiya. <code>signInWithEmailAndPassword</code> alqoritmi.</li>
+
+                <li><strong>6-cı Həftə:</strong> Rol əsaslı yönləndirmə (Role-based Routing).<br>
+
+                <span style="font-family: monospace; background: #eee; padding: 2px;">if (role === 'admin') -> Admin Panel</span></li>
+
+            </ul>
+
+        </div>
+
+
+
+        <div class="slide">
+
+            <h2>Həftəlik Hesabat: III Mərhələ</h2>
+
+            <h3>Əsas Funksionallıq (Həftə 7-9)</h3>
+
+            <ul>
+
+                <li><strong>7-ci Həftə:</strong> CRUD əməliyyatları (Create, Read, Update, Delete).</li>
+
+                <li><strong>8-ci Həftə:</strong> Axtarış və Filtrləmə alqoritmlərinin tətbiqi.</li>
+
+                <li><strong>9-cu Həftə:</strong> Şəkil yükləmə (Storage) və Profil idarəetməsi.</li>
+
+            </ul>
+
+        </div>
+
+
+
+        <div class="slide">
+
+            <h2>Həftəlik Hesabat: IV Mərhələ</h2>
+
+            <h3>Optimallaşdırma (Həftə 10-12)</h3>
+
+            <ul>
+
+                <li><strong>10-cu Həftə:</strong> QR Kod inteqrasiyası (Unikal linklərin generasiyası).</li>
+
+                <li><strong>11-ci Həftə:</strong> Statistika. <code>Set</code> strukturu ilə unikal sahiblərin tapılması.</li>
+
+                <li><strong>12-ci Həftə:</strong> Refactoring, Bug fixing və Yekun təqdimat.</li>
+
+            </ul>
+
+        </div>
+
+
+
+        <div class="slide">
+
+            <h2>İstifadə Olunan Verilənlər Strukturları</h2>
+
+            <ul>
+
+                <li><strong>Arrays (Massivlər):</strong> <code>allEquipmentCache = []</code><br>
+
+                Bütün məlumatı keşdə saxlamaq və təkrar sorğuların qarşısını almaq üçün.</li>
+
+                
+
+                <li><strong>Objects / Hash Maps:</strong> <code>translations = { az: {...}, en: {...} }</code><br>
+
+                Tərcümə sistemi üçün "Key-Value" axtarışı. O(1) vaxt.</li>
+
+                
+
+                <li><strong>Sets (Çoxluqlar):</strong> <code>new Set(...)</code><br>
+
+                Təkrarlanan sahib adlarını silmək və unikal statistika çıxarmaq üçün.</li>
+
+            </ul>
+
+        </div>
+
+
+
+        <div class="slide">
+
+            <h2>Alqoritmlərin Analizi (Time Complexity)</h2>
+
+            <div style="font-size: 0.95rem;">
+
+                <p><strong>1. Axtarış (Linear Search):</strong></p>
+
+                <div class="code-block">list.filter(item => item.name.includes(txt)) <span class="highlight">// Big O: O(N)</span></div>
+
+                
+
+                <p><strong>2. Sıralama (Sorting):</strong></p>
+
+                <div class="code-block">names.sort((a, b) => a.localeCompare(b)) <span class="highlight">// Big O: O(N log N)</span></div>
+
+                
+
+                <p><strong>3. Unikal Say (Hashing/Sets):</strong></p>
+
+                <div class="code-block">const unique = new Set(list.map(e => e.holder)) <span class="highlight">// Big O: O(N)</span></div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="slide">
+
+            <h2>Sistem Arxitekturası və Data Flow</h2>
+
+            <div style="text-align: center; margin-top: 20px;">
+
+                <div style="display: flex; justify-content: space-around; align-items: center; background: #e0e7ff; padding: 25px; border-radius: 12px;">
+
+                    <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 10px 15px rgba(0,0,0,0.1); width: 150px;">
+
+                        <span style="font-size: 2rem;">💻</span><br>
+
+                        <strong>İstifadəçi</strong><br>(Browser/JS)
+
+                    </div>
+
+                    <div style="font-size: 2.5rem; color: var(--primary-color); animation: pulse 2s infinite;">⇄</div>
+
+                    <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 10px 15px rgba(0,0,0,0.1); width: 150px;">
+
+                        <span style="font-size: 2rem;">🔥</span><br>
+
+                        <strong>Firestore</strong><br>(Cloud DB)
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <ul style="margin-top: 30px;">
+
+                <li><strong>Listener:</strong> <code>onSnapshot(...)</code> funksiyası bazanı dinləyir.</li>
+
+                <li><strong>Update:</strong> Dəyişiklik anında yeni Array gəlir və DOM yenilənir.</li>
+
+            </ul>
+
+        </div>
+
+
+
+        <div class="slide">
+
+            <h2>Nəticə və Gələcək Planlar</h2>
+
+            <div class="two-column" style="gap: 50px;">
+
+                <div class="column">
+
+                    <h3>✅ Əldə Olunan Nəticələr</h3>
+
+                    <ul style="list-style: none; padding-left: 10px;">
+
+                        <li>🚀 <strong>Rəqəmsallaşma:</strong> Kağız idarəetməsindən tam imtina.</li>
+
+                        <li>⚡ <strong>Sürət:</strong> Axtarış vaxtının 90% azaldılması.</li>
+
+                        <li>🛡️ <strong>Dəqiqlik:</strong> QR Kod ilə inventar yoxlamasının asanlaşması.</li>
+
+                    </ul>
+
+                </div>
+
+                <div class="column" style="background: rgba(239, 246, 255, 0.8); padding: 20px; border-radius: 12px; border-left: 5px solid #3b82f6;">
+
+                    <h3>🔮 Gələcək İnkişaf Planları</h3>
+
+                    <ul style="font-size: 1.1rem;">
+
+                        <li><strong>AI İnteqrasiyası:</strong> Avadanlığın köhnəlmə ehtimalını hesablayan proqnoz sistemi.</li>
+
+                        <li><strong>Mobil Tətbiq:</strong> React Native ilə iOS/Android versiyası.</li>
+
+                        <li><strong>API:</strong> Digər HR sistemləri ilə inteqrasiya.</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="slide title-slide">
+
+            <h1>Təşəkkürlər!</h1>
+
+            <h2>Suallarınız?</h2>
+
+            <div style="margin-top: 40px; font-size: 1.2rem; color: #64748b;">
+
+                <p>Yusif Həsənli | TechCore Project</p>
+
+                <p>Xankəndi, 2025</p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="footer">
+
+            <span id="slide-counter" style="font-weight: bold; color: #3b82f6;">Slayd 1 / 12</span>
+
+            <div class="controls">
+
+                <button id="prevBtn" onclick="changeSlide(-1)">← Geriyə</button>
+
+                <button id="nextBtn" onclick="changeSlide(1)">İrəli →</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        let currentSlide = 0;
+
+        const slides = document.querySelectorAll('.slide');
+
+        const totalSlides = slides.length;
+
+        const counterElement = document.getElementById('slide-counter');
+
+        const prevBtn = document.getElementById('prevBtn');
+
+        const nextBtn = document.getElementById('nextBtn');
+
+
+
+        function updateButtons() {
+
+            prevBtn.disabled = currentSlide === 0;
+
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+
+            counterElement.textContent = `Slayd ${currentSlide + 1} / ${totalSlides}`;
+
+        }
+
+
+
+        function showSlide(index) {
+
+            slides.forEach((slide, i) => {
+
+                slide.classList.remove('active');
+
+                if (i === index) {
+
+                    slide.classList.add('active');
+
+                }
+
+            });
+
+            updateButtons();
+
+        }
+
+
+
+        function changeSlide(direction) {
+
+            const newIndex = currentSlide + direction;
+
+            if (newIndex >= 0 && newIndex < totalSlides) {
+
+                currentSlide = newIndex;
+
+                showSlide(currentSlide);
+
+            }
+
+        }
+
+
+
+        // Keyboard navigation
+
+        document.addEventListener('keydown', (e) => {
+
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+
+                changeSlide(1);
+
+            } else if (e.key === 'ArrowLeft') {
+
+                changeSlide(-1);
+
+            }
+
+        });
+
+
+
+        // Initialize
+
+        updateButtons();
+
+    </script>
+
+</body>
+
+</html>
+
